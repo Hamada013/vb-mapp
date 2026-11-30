@@ -36,13 +36,14 @@
 
   // 100–199 listener: "وين ال...؟" for each pool picture.
   const labels = root.VB_PICTURE_DATA?.cards || {};
+  const enLabel = id => root.VB_PICTURE_LABELS_EN?.[id] || labels[id]?.label?.en || id;
   const listenerClip = {};
   // Spoken forms for labels that do not simply take ال (Syrian usage).
   const spoken = { '11_34': 'فرشاية السنان', '11_35': 'معجون السنان', '10_1': 'سيارة الإسعاف', '10_11': 'سيارة الإطفاء', '10_17': 'سيارة الشرطة', '24_44': 'الغسالة', '10_13': 'الطيارة الورق', '10_7': 'فقاعات الصابون', '10_21': 'حبل النط', '11_34': 'فرشاية السنان', '8_6': 'عصير البرتقال', '8_8': 'كاسة المي', '22_22': 'التيشيرت', '5_10': 'الكب كيك' };
   let next = 100;
   for (const g of Object.values(groups)) for (const id of g.cards) {
     const word = labels[id]?.label?.ar || id;
-    listenerClip[id] = clip(next++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener: name the picture “${word}” (${id}).`, { card: id });
+    listenerClip[id] = clip(next++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener: name the picture “${word}” (${id}).`, { card: id, en: `Where is the ${enLabel(id)}?` });
   }
 
   // 200–229 LRFFC fill-ins (Listener 2-8). Draft Syrian wording: review before recording.
@@ -143,7 +144,7 @@
   for (const id of Object.keys(root.VB_PICTURE_EXAMPLES || {}).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }))) {
     if (listenerClip[id]) continue;
     const word = labels[id]?.label?.ar || id;
-    exampleClip[id] = clip(nextExample++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener 2-7: name the picture “${word}” (${id}).`, { card: id });
+    exampleClip[id] = clip(nextExample++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener 2-7: name the picture “${word}” (${id}).`, { card: id, en: `Where is the ${enLabel(id)}?` });
   }
 
   // Per-milestone games. full/half = correct responses needed (from the milestone's scoring text).
@@ -236,6 +237,31 @@
     'iv3-11': obs(0, { total: 20 }, { total: 10 }, 'تعليقات حوارية عفوية خلال اليوم.', 'Spontaneous intraverbal comments during the day.'),
     'li2-8': obs(0, { distinct: 10 }, { distinct: 5 }, 'عبارات مختلفة من كلمتين خلال اليوم (ليس ترديداً).', 'Different 2-word utterances during the day (not echoic).')
   });
+
+  // English wording of every prompt, for the English interface. There are no
+  // English recordings: in English the assessor reads the prompt aloud.
+  const EN = {
+    1: 'Find the same one.', 2: 'Put each colour with its colour.', 3: 'Put each shape with its shape.', 4: 'Can you sort them?', 5: 'What comes next?',
+    8: 'Which word goes with the picture?', 9: 'Which picture goes with the word?', 10: 'Which amount goes with the number?', 11: 'Which number goes with the amount?',
+    270: 'You eat…', 271: 'You drink…', 390: 'What’s that?', 391: 'What is he doing?', 392: 'Where is the ball?', 393: 'What letter is this?', 394: 'What number is this?', 395: 'Who’s that?', 396: 'What is it like?', 397: 'What do you want?'
+  };
+  ['You sit on a…', 'You sleep in a…', 'You drink water from a…', 'You eat soup with a…', 'You comb your hair with a…', 'You brush your teeth with a…', 'You wear on your feet your…', 'You open the door with the…',
+    'When it rains you open the…', 'You play football with a…', 'You drive a…', 'You fly in the sky in an…', 'You sail on the sea in a…', 'You dry yourself with a…', 'You cook in a…', 'Milk comes from a…',
+    'Eggs come from a…', 'It lives in the water: a…', 'It flies in the sky: a…', 'You bang on a…', 'You wear on your head a…', 'You wear on your hands your…', 'Monkeys love to eat a…', 'Rabbits eat a…',
+    'You put food on a…', 'You play music on a…', 'At bedtime you cuddle your…'].forEach((t, i) => { EN[200 + i] = t; });
+  ['Who barks?', 'Who has a very long neck?', 'Who has a long trunk?', 'Who gives us milk?', 'Who lays eggs?', 'Who lives in the water?', 'What do you wear on your feet?', 'What do you wear on your head?',
+    'What do you wear on your hands?', 'What flies in the sky?', 'What goes on the water?', 'What goes on the tracks?', 'What is yellow and you peel it?', 'What do you squeeze to make orange juice?', 'What is big and round and sweet inside?', 'What do you sit on?',
+    'What do you sleep on?', 'What do you drink from?', 'What do you eat soup with?', 'What do you open the door with?', 'What do you open when it rains?', 'What do you comb your hair with?', 'What do you kick?', 'What do you play that has strings?',
+    'What do you cuddle at bedtime?', 'What is orange and rabbits eat it?'].forEach((t, i) => { EN[230 + i] = t; });
+  ['Meow meow… who says meow?', 'Woof woof… who says woof?', 'Moo… who says moo?', 'Quack quack… who says quack?', 'Baa… who says baa?', 'Beep beep… what says beep beep?', 'Choo choo… what says choo choo?', 'Cluck cluck… who says cluck?'].forEach((t, i) => { EN[260 + i] = t; });
+  ['red', 'blue', 'yellow', 'green'].forEach((c, i) => { EN[280 + i] = `Where is ${c}?`; });
+  ['circle', 'square', 'triangle', 'star'].forEach((c, i) => { EN[290 + i] = `Where is the ${c}?`; });
+  letters.forEach((l, i) => { EN[300 + i] = `Where is the letter ${l}?`; });
+  arabicLetters.forEach(([ch], i) => { EN[500 + i] = `Where is the letter ${ch}?`; });
+  ['one', 'two', 'three', 'four', 'five'].forEach((w, i) => { EN[330 + i] = `Where is number ${w}?`; EN[340 + i] = `Give me ${w}.`; });
+  [['more', 'less'], ['big', 'small'], ['long', 'short'], ['full', 'empty'], ['heavy', 'light'], ['thick', 'thin'], ['high', 'low'], ['fast', 'slow']].forEach(([a, b], i) => { EN[350 + i * 2] = a === 'more' ? 'Which has more?' : `Which one is ${a}?`; EN[351 + i * 2] = a === 'more' ? 'Which has less?' : `Which one is ${b}?`; });
+  ['Walk fast.', 'Walk slowly.', 'Bang the table hard.', 'Bang the table gently.', 'Say “mama” in a loud voice.', 'Say “mama” in a quiet voice.', 'Clap a lot.', 'Clap a little.'].forEach((t, i) => { EN[370 + i] = t; });
+  for (const c of clips) if (!c.en && EN[c.n]) c.en = EN[c.n];
 
   root.VB_GAMES = { groups, clips, listenerClip, fillIns, wh, sounds, foodDrink, colors, shapes, colorClip, shapeClip, letters, letterClip, arabicLetters, arabicLetterClip, numberClip, games, countClip, comparisons, adverbs, ask, pronounCards, adverbCards, sets, exampleClip };
   if (typeof module !== 'undefined') module.exports = root.VB_GAMES;

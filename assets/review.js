@@ -94,11 +94,35 @@
   });
   D.reviewAudit = { date: '2026-10-08', sources, changedMilestones: Object.keys(corrections),
     note: pair('Public-source review identified mismatched tasks and incomplete criteria. Enter verified guide criteria for flagged records. Other supplied criteria are retained, not certified against the complete guide.', 'كشفت مراجعة المصادر العامة عن بنود غير مطابقة ومعايير غير مكتملة. أدخل معايير الدليل المتحقق منها للبنود المحددة. احتُفظ ببقية المعايير المرفقة دون اعتماد مطابقتها للدليل الكامل.') };
+  // Arabic EESA: the Syrian colloquial adaptation (Form 4, Afraa Ahmad Dawood).
+  // These are separate phonological stimuli, not translations: English mode
+  // presents the original English list, Arabic mode presents this list. Item
+  // positions (ids) are shared, so one score sheet serves either language.
+  const eesaAr = {
+    1: ['آه','باي باي','هون','تو','بيب','واو','ماما','هوب','وي','أوب','بي','بابا','هات','ميو','نونو','ني','دادا','هاي','نم','أوو','وو','مي','هم','نام','واوا'],
+    2: ['بابي','بدي','لالي','لبنة','دن دن','نامي','دح دح','يلا','توتة','فيني','كوكي','أح أح','أف أف','دج دج','جدو','وك وك','بي بي','تي تا','كيكة','لحمة','تك تك','نم نم','حليب','تينة','حوحو','أ-أو','أع-أع','نونو','بيضة','نني'],
+    3: ['بطاطا','سميري','بدّي مي','أكل نم','معلقة','حمامة','طيارة','بابا إجا','روح باي','رمانة','فراشة','سيارة','ماما هون','شغل ضو','تفاحة','بسكوتة','سفينة','يلا نام','جيب مي','تليفون','مصاصة','حديقة','وين بابا','سمكة','غسالة','خيارة','خزانة','زرافة','افتح باب','طنجرة'],
+    4: [['عطيني بوسة','بوسة'],['يلا نلعب طابة','طابة'],['أوه لا','أوه'],['بأ أوسة','بأ'],['برافو عليك','برافو'],['وين رايح بابا','وين'],['خود هاد','هاد'],['هاد إلي','إلي'],['يا سلام','سلام'],['شو هاد','هاد']],
+    5: ['يقلّد تغييرات طبقة الصوت في سطر أو سطرين من أغنية مألوفة','يقلّد تموّجاً صوتياً متواصلاً (صوت الطيارة: oo-oo-oo-oo-OO)','يقلّد الهمس','يقلّد الصوت الهادئ والصوت المرتفع (باي - باي)','يمدّ صوت آه لمدة 3 ثوانٍ، بشكل محاكاة لفظية']
+  };
+  D.eesa = D.eesa.map(item => {
+    const entry = eesaAr[item.group]?.[Number(item.id.split('-').pop()) - 1];
+    if (!entry) return item;
+    const [ar, stress] = Array.isArray(entry) ? entry : [entry];
+    return { ...item, text: { ...item.text, ar }, ...(stress ? { stress: { ar: stress } } : {}) };
+  });
+  const eesaGroupAr = { 1: 'المقاطع البسيطة والمقاطع المكررة', 2: 'تراكيب من مقطعين', 3: 'تراكيب من ثلاثة مقاطع', 4: 'التنغيم والإيقاع في العبارات المنطوقة', 5: 'التنغيم والإيقاع في سياقات أخرى' };
+  for (const g in eesaGroupAr) D.eesaGroups[g] = { ...D.eesaGroups[g], ar: eesaGroupAr[g] };
+  D.eesaTargets = {
+    1: pair('Targets: vowels, diphthongs and consonants b, d, m, n, w, h.', 'الأهداف: الحركات، الحركات المركبة، والصوامت (ب - د - م - ن - و - هـ).'),
+    2: pair('Targets: adding consonants k, j, t, d, f, kh, l.', 'الأهداف: إضافة الصوامت (ك - ج - ت - د - ف - خ - ل).')
+  };
+  D.eesaAdaptation = pair('The Arabic stimuli are the Syrian colloquial Arabic adaptation by SLP Afraa Ahmad Dawood. EESA © 2008 Barbara E. Esch.', 'تم تعديل التقييم بما يناسب اللغة العربيّة المحكيّة السوريّة من قبل الاختصاصية عفراء أحمد داوود. حقوق النشر © 2008 Barbara E. Esch.');
   D.eesaScoringGuidance = {
-    common: pair('Follow the administration procedure in your EESA guide. Record the actual stimulus language; Arabic translations are not interchangeable phonological stimuli.', 'اتبع طريقة التطبيق في دليل EESA. سجّل لغة المثير الفعلية؛ الترجمات العربية ليست مثيرات صوتية مكافئة تلقائياً.'),
-    1: pair('1: correct sounds and syllable count. 0.5: recognizable with consonant errors or extra syllables. 0: no response, wrong vowels, or missing syllables.', '1: أصوات وعدد مقاطع صحيحان. 0.5: استجابة مفهومة مع أخطاء صامتة أو مقاطع زائدة. 0: غياب الاستجابة أو أخطاء الحركات أو نقص المقاطع.'),
-    4: pair('Use the prosody criteria in your guide. Preserve the target stress shown by capital letters in the English stimulus.', 'استخدم معايير التنغيم في دليلك. حافظ على النبر المستهدف الذي تحدده الأحرف الإنجليزية الكبيرة.'),
-    5: pair('Use the guide criteria for pitch, loudness, and duration. This group has no half-point option.', 'استخدم معايير الدليل لطبقة الصوت وشدته ومدته. لا تتوفر نصف نقطة لهذه المجموعة.')
+    common: pair('Groups 1-5: for each item, record the best response from up to three trials. Present the stimuli of the selected language: the English and Arabic lists are separate stimulus sets, not translations.', 'مجموعات التقييم 1-5: لكل بند، تُسجّل أفضل استجابة من أصل ثلاث محاولات كحد أقصى. قدّم مثيرات اللغة المختارة: القائمتان العربية والإنجليزية مجموعتا مثيرات مستقلتان وليستا ترجمة.'),
+    1: pair('1 (X): correct sounds and correct number of syllables. 0.5 (/): recognizable but with consonant omissions or errors, or extra syllables. 0 (blank): no response, incorrect vowels, or missing syllables.', '1 (X): أصوات صحيحة وعدد مقاطع صحيح. 0.5 (/): استجابة يمكن التعرف عليها لكنها تتضمن حذفاً أو خطأً في الصوامت أو مقاطع إضافية. 0 (فارغ): لا توجد استجابة، أو حركات غير صحيحة، أو مقاطع محذوفة.'),
+    4: pair('Model: stress the capitalized syllables. 1 (X): stress on the correct target syllables. 0.5 (/): stress on non-target syllables. 0 (blank): flat response without stress.', 'النموذج: أكّد على المقاطع المكتوبة بخط عريض. 1 (X): التشديد على المقاطع المستهدفة الصحيحة. 0.5 (/): التشديد على مقاطع غير مستهدفة. 0 (فارغ): استجابة رتيبة دون تشديد.'),
+    5: pair('1 (X): correct or very close to the model. 0 (blank): the response does not closely match the model. This group has no half point.', '1 (X): استجابة صحيحة أو قريبة جداً من النموذج. 0 (فارغ): الاستجابة لا تطابق النموذج بشكل قريب. لا توجد نصف نقطة في هذه المجموعة.')
   };
   for (const [id, entry] of Object.entries(window.VB_STIMULI)) {
     const item = D.milestones.find(record => record.id === id);

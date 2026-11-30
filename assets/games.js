@@ -14,14 +14,15 @@
   const pick = (list, n) => shuffle(list).slice(0, n);
   const pool = Object.values(G.groups).flatMap(g => g.cards).filter((id, i, a) => a.indexOf(id) === i);
   const groupOf = id => Object.keys(G.groups).find(k => G.groups[k].cards.includes(id));
-  const label = id => cards()[id]?.label?.ar || id;
-  const clipText = n => G.clips.find(c => c.n === n)?.ar || '';
+  const label = id => cards()[id]?.label?.[lang()] || cards()[id]?.label?.ar || id;
+  const clipText = n => { const c = G.clips.find(c => c.n === n); return (lang() === 'en' ? c?.en : c?.ar) || c?.ar || ''; };
   const FOODLIKE = ['food', 'fruit', 'vegetables', 'drinks'];
 
   /* ---------- sound ---------- */
   let voice = null, ctx = null;
   function play(n) {
-    if (!n) return;
+    // The recordings are Syrian Arabic: in English the assessor reads the prompt aloud.
+    if (!n || lang() === 'en') return;
     // One reused player: iPad Safari allows it to keep playing after the first tap unlocks it.
     try { voice ||= new Audio(); voice.pause(); voice.src = `audio/${String(n).padStart(3, '0')}.mp3`; voice.currentTime = 0; voice.play().catch(() => {}); } catch (e) { /* no recording yet */ }
   }
@@ -55,7 +56,7 @@
     if (o.type === 'shape') return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="${esc(o.color)}" stroke="#0002" stroke-width="2">${SHAPES[o.shape]}</svg>`;
     if (o.type === 'letter') return `<span class="game-glyph" dir="auto">${esc(o.ch)}</span>`;
     if (o.type === 'numeral') return `<span class="game-glyph">${esc(digits(o.n))}</span>`;
-    if (o.type === 'word') return `<span class="game-word" dir="rtl">${esc(o.text)}</span>`;
+    if (o.type === 'word') return `<span class="game-word" dir="${lang() === 'en' ? 'ltr' : 'rtl'}">${esc(o.text)}</span>`;
     if (o.type === 'quantity') { const src = cards()[o.card]?.src || ''; return `<span class="game-quantity" style="--qw:${({ 1: '80%', 2: '44%', 3: '30%', 4: '44%', 5: '30%' })[o.n]}">${Array.from({ length: o.n }, () => `<img src="${esc(src)}" alt="" draggable="false">`).join('')}</span>`; }
     return '';
   }
@@ -152,7 +153,7 @@
   const $ = sel => dialog.querySelector(sel);
   function title(id) { const m = window.VBModel?.allMilestones?.(window.VB_DATA)?.find(i => i.id === id); const cat = m && window.VB_DATA.categoryLabels?.[m.category]?.[lang()]; return m ? `${cat || m.category} ${m.milestone}` : id; }
   function progress() { const s = session; $('.game-progress').innerHTML = s.mode === 'choice' ? `<b class="game-count">${I('check')} ${s.results.filter(r => r.ok).length}</b> · <bdi dir="ltr">${s.results.length}/${s.trials.length}</bdi>` : s.mode === 'sort' ? `<bdi dir="ltr">${(s.round || 0) + 1}/${s.rounds?.length || 1}</bdi>` : ''; }
-  function prompt(text, n) { $('.game-prompt').innerHTML = text ? `<span class="game-say" title="${esc(tr('Say this to the child', 'قلها للطفل'))}">${I('speak')} ${esc(text)}</span>${n ? `<button type="button" class="game-replay" data-clip="${n}" aria-label="${esc(tr('Play recording', 'تشغيل التسجيل'))}">${I('speaker')} <bdi dir="ltr">${String(n).padStart(3, '0')}</bdi></button>` : ''}` : ''; const b = $('.game-replay'); if (b) b.onclick = () => play(n); }
+  function prompt(text, n) { $('.game-prompt').innerHTML = text ? `<span class="game-say" title="${esc(tr('Say this to the child', 'قلها للطفل'))}">${I('speak')} ${esc(text)}</span>${n && lang() !== 'en' ? `<button type="button" class="game-replay" data-clip="${n}" aria-label="${esc(tr('Play recording', 'تشغيل التسجيل'))}">${I('speaker')} <bdi dir="ltr">${String(n).padStart(3, '0')}</bdi></button>` : ''}` : ''; const b = $('.game-replay'); if (b) b.onclick = () => play(n); }
 
   // Keep the screen awake during games and timed observations (iPads auto-lock after a few minutes).
   let wake = null;
