@@ -8,7 +8,7 @@
   // Picture pool: card id → semantic group (used for "similar stimuli" and sorting categories).
   const groups = {
     animals: { ar: 'حيوانات', en: 'Animals', cards: ['15_4','15_2','15_10','15_5','15_6','15_1','15_3','21_6','21_8','21_13','21_18','21_11','20_3','20_7','20_13','20_14','20_2'] },
-    fruit: { ar: 'فواكه', en: 'Fruit', cards: ['6_1','6_3','6_10','6_15','6_14','6_20','6_18','6_19'] },
+    fruit: { ar: 'فواكه', en: 'Fruit', cards: ['6_1','6_3','6_10','6_15','6_21','6_20','6_18','6_19'] },
     vegetables: { ar: 'خضار', en: 'Vegetables', cards: ['7_6','7_9','7_27','7_17','7_8','7_20','7_13'] },
     clothes: { ar: 'ثياب', en: 'Clothes', cards: ['22_17','22_6','22_15','22_11','22_20','22_22','22_9','22_1'] },
     vehicles: { ar: 'مواصلات', en: 'Vehicles', cards: ['10_9','23_4','23_7','23_3','23_6','10_26','10_4','23_20'] },
@@ -39,7 +39,7 @@
   const enLabel = id => root.VB_PICTURE_LABELS_EN?.[id] || labels[id]?.label?.en || id;
   const listenerClip = {};
   // Spoken forms for labels that do not simply take ال (Syrian usage).
-  const spoken = { '11_34': 'فرشاية السنان', '11_35': 'معجون السنان', '10_1': 'سيارة الإسعاف', '10_11': 'سيارة الإطفاء', '10_17': 'سيارة الشرطة', '24_44': 'الغسالة', '10_13': 'الطيارة الورق', '10_7': 'فقاعات الصابون', '10_21': 'حبل النط', '11_34': 'فرشاية السنان', '8_6': 'عصير البرتقال', '8_8': 'كاسة المي', '22_22': 'التيشيرت', '5_10': 'الكب كيك' };
+  const spoken = { '6_21': 'البطيخ', '11_34': 'فرشاية السنان', '11_35': 'معجون السنان', '10_1': 'سيارة الإسعاف', '10_11': 'سيارة الإطفاء', '10_17': 'سيارة الشرطة', '24_44': 'الغسالة', '10_13': 'الطيارة الورق', '10_7': 'فقاعات الصابون', '10_21': 'حبل النط', '11_34': 'فرشاية السنان', '8_6': 'عصير البرتقال', '8_8': 'كاسة المي', '22_22': 'التيشيرت', '5_10': 'الكب كيك' };
   let next = 100;
   for (const g of Object.values(groups)) for (const id of g.cards) {
     const word = labels[id]?.label?.ar || id;
@@ -62,7 +62,7 @@
     ['مين بينبح؟', '15_4'], ['مين عندو رقبة طويلة كتير؟', '20_7'], ['مين عندو خرطوم طويل؟', '20_3'], ['مين بيعطينا حليب؟', '21_6', ['21_11']],
     ['مين بتبيض؟', '15_3', ['15_5', '15_1']], ['مين بيعيش بالمي؟', '15_6', ['15_5']], ['شو منلبس بإجرينا؟', '22_17', ['22_20']], ['شو منلبس عراسنا؟', '22_1'],
     ['شو منلبس بإيدينا؟', '22_9'], ['شو بيطير بالسما؟', '23_7', ['23_6']], ['شو بيمشي عالمي؟', '23_3'], ['شو بيمشي عالسكة؟', '10_26'],
-    ['شو لونو أصفر ومنقشّرو؟', '6_3', ['6_15', '6_19']], ['شو منعصر ومنعمل منو عصير برتقال؟', '6_15'], ['شو كبير وأخضر ومن جوّا أحمر؟', '6_14'], ['شو منقعد عليه؟', '11_11', ['24_2']],
+    ['شو لونو أصفر ومنقشّرو؟', '6_3', ['6_15', '6_19']], ['شو منعصر ومنعمل منو عصير برتقال؟', '6_15'], ['شو كبير وأخضر ومن جوّا أحمر؟', '6_21'], ['شو منقعد عليه؟', '11_11', ['24_2']],
     ['شو مننام عليه؟', '24_2'], ['شو منشرب فيه؟', '11_17'], ['شو مناكل فيه الشوربة؟', '11_29', ['11_25', '24_29']], ['شو منفتح فيه الباب؟', '11_20'],
     ['شو منفتح لما تشتي؟', '11_38'], ['شو منمشّط فيه شعرنا؟', '11_12'], ['شو منشوط فيه؟', '10_2'], ['شو منعزف عليه وفيه أوتار؟', '35_6', ['35_10']],
     ['شو منحضن وقت النوم؟', '10_24', ['10_10']], ['شو لونو برتقالي وبياكلو الأرنب؟', '7_6']
@@ -250,7 +250,7 @@
     'Eggs come from a…', 'It lives in the water: a…', 'It flies in the sky: a…', 'You bang on a…', 'You wear on your head a…', 'You wear on your hands your…', 'Monkeys love to eat a…', 'Rabbits eat a…',
     'You put food on a…', 'You play music on a…', 'At bedtime you cuddle your…'].forEach((t, i) => { EN[200 + i] = t; });
   ['Who barks?', 'Who has a very long neck?', 'Who has a long trunk?', 'Who gives us milk?', 'Who lays eggs?', 'Who lives in the water?', 'What do you wear on your feet?', 'What do you wear on your head?',
-    'What do you wear on your hands?', 'What flies in the sky?', 'What goes on the water?', 'What goes on the tracks?', 'What is yellow and you peel it?', 'What do you squeeze to make orange juice?', 'What is big and round and sweet inside?', 'What do you sit on?',
+    'What do you wear on your hands?', 'What flies in the sky?', 'What goes on the water?', 'What goes on the tracks?', 'What is yellow and you peel it?', 'What do you squeeze to make orange juice?', 'What is big and green and red inside?', 'What do you sit on?',
     'What do you sleep on?', 'What do you drink from?', 'What do you eat soup with?', 'What do you open the door with?', 'What do you open when it rains?', 'What do you comb your hair with?', 'What do you kick?', 'What do you play that has strings?',
     'What do you cuddle at bedtime?', 'What is orange and rabbits eat it?'].forEach((t, i) => { EN[230 + i] = t; });
   ['Meow meow… who says meow?', 'Woof woof… who says woof?', 'Moo… who says moo?', 'Quack quack… who says quack?', 'Baa… who says baa?', 'Beep beep… what says beep beep?', 'Choo choo… what says choo choo?', 'Cluck cluck… who says cluck?'].forEach((t, i) => { EN[260 + i] = t; });

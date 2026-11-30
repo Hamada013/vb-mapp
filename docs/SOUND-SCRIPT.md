@@ -45,7 +45,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | 118 | `118.mp3` | وين الموزة؟ | Listener: name the picture “موزة” (6_3). | l1-5, l2-6, l2-7 |
 | 119 | `119.mp3` | وين العنب؟ | Listener: name the picture “عنب” (6_10). | l1-5, l2-6, l2-7 |
 | 120 | `120.mp3` | وين البرتقال؟ | Listener: name the picture “برتقال” (6_15). | l1-5, l2-6 |
-| 121 | `121.mp3` | وين البطيخ؟ | Listener: name the picture “بطيخ” (6_14). | l1-5, l2-6 |
+| 121 | `121.mp3` | وين البطيخ؟ | Listener: name the picture “جبسة” (6_21). | l1-5, l2-6 |
 | 122 | `122.mp3` | وين الفريز؟ | Listener: name the picture “فريز” (6_20). | l1-5, l2-6 |
 | 123 | `123.mp3` | وين الاجاص؟ | Listener: name the picture “اجاص” (6_18). | l1-5, l2-6, l2-7 |
 | 124 | `124.mp3` | وين الاناناس؟ | Listener: name the picture “اناناس” (6_19). | l1-5, l2-6, l2-7 |
@@ -160,7 +160,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | 241 | `241.mp3` | شو بيمشي عالسكة؟ | LRFFC question (Listener 2-9 / 3-11) → قطار. | lr2-9, lr3-11 |
 | 242 | `242.mp3` | شو لونو أصفر ومنقشّرو؟ | LRFFC question (Listener 2-9 / 3-11) → موزة. | lr2-9, lr3-11 |
 | 243 | `243.mp3` | شو منعصر ومنعمل منو عصير برتقال؟ | LRFFC question (Listener 2-9 / 3-11) → برتقال. | lr2-9, lr3-11 |
-| 244 | `244.mp3` | شو كبير وأخضر ومن جوّا أحمر؟ | LRFFC question (Listener 2-9 / 3-11) → بطيخ. | lr2-9, lr3-11 |
+| 244 | `244.mp3` | شو كبير وأخضر ومن جوّا أحمر؟ | LRFFC question (Listener 2-9 / 3-11) → جبسة. | lr2-9, lr3-11 |
 | 245 | `245.mp3` | شو منقعد عليه؟ | LRFFC question (Listener 2-9 / 3-11) → كرسي. | lr2-9, lr3-11 |
 | 246 | `246.mp3` | شو مننام عليه؟ | LRFFC question (Listener 2-9 / 3-11) → تخت. | lr2-9, lr3-11 |
 | 247 | `247.mp3` | شو منشرب فيه؟ | LRFFC question (Listener 2-9 / 3-11) → كاسة. | lr2-9, lr3-11 |
