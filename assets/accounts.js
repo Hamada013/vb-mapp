@@ -48,6 +48,9 @@
    if(data.active===id)data.active=null;write(data);
    try{storage.removeItem?.('vb-mapp-photos-v1:'+id);}catch(e){/* photos are optional */}
   }
+  // The clinic case (reports page child id) this account sends its finished assessments to; '' unlinks.
+  function link(id,cloudId){const data=read(),child=data.children.find(child=>child.id===id);if(!child)throw Error('Account unavailable');if(cloudId)child.cloudId=String(cloudId);else delete child.cloudId;write(data);}
+  const byCloud=cloudId=>read().children.find(child=>child.cloudId===cloudId)||null;
   // Preserve the legacy workspace untouched; copy it into a named account once.
   function migrate(workspace){
    if(storage.getItem(KEY))return;
@@ -59,7 +62,7 @@
    }
    write(data);
   }
-  return {KEY,LEGACY,read,active,add,select,save,remove,migrate};
+  return {KEY,LEGACY,read,active,add,select,save,remove,migrate,link,byCloud};
  }
  if(typeof module!=='undefined')module.exports={create};
  if(root.document)root.VBAccounts=create(root.localStorage);

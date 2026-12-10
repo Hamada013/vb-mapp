@@ -385,7 +385,7 @@
   function reportPage() {
     const layouts=[['tables','Tables','جداول'],['tasks','Tasks','مهام']];
     const sections=Object.entries(typeNames).map(([type,name])=>`<div class="report-section-choice"><div class="report-layout-options" role="group" aria-label="${esc(tr(...name))}">${layouts.map(([key,en,ar])=>`<button type="button" data-report-section-layout="${type}" data-layout="${key}" aria-pressed="${(s.reportLayouts[type]||s.reportLayout)===key}">${tr(en,ar)}</button>`).join('')}</div><label><input type="checkbox" data-scope="${type}" ${s.reportScope[type]?'checked':''}> <span>${tr(...name)}</span></label></div>`).join('');
-    return heading('Report','التقرير')+lifecycleControls()+`<section class="panel report-controls"><div class="toolbar report-controls-head"><button id="pdfExport" type="button" data-pdf class="primary">${tr('Download PDF','تنزيل PDF')}</button><div class="report-all-layouts"><span>${tr('All sections','كل الأقسام')}</span><div class="report-layout-options" role="group" aria-label="${tr('Report layout','تنسيق التقرير')}">${layouts.map(([key,en,ar])=>`<button type="button" data-report-layout="${key}" aria-pressed="${Object.keys(typeNames).every(type=>(s.reportLayouts[type]||s.reportLayout)===key)}">${tr(en,ar)}</button>`).join('')}</div></div></div><div class="scope-controls">${sections}</div><div class="toolbar report-detail-options"><label class="report-iep-choice"><input type="checkbox" data-scope="goals" ${s.reportScope.goals?'checked':''}> ${tr('IEP goals','أهداف الخطة')}</label><button type="button" data-report-option="reportDetails" aria-pressed="${s.reportDetails}">${tr('Include detailed item results','تضمين نتائج البنود التفصيلية')}</button><button type="button" data-report-option="includeUnassessed" aria-pressed="${s.includeUnassessed}">${tr('Include unassessed item details','تضمين تفاصيل البنود غير المقيمة')}</button></div></section><section id="reportPreview" class="report-document report-preview" tabindex="0" aria-label="${tr('A4 report preview','معاينة تقرير A4')}" lang="${s.lang}" dir="${s.lang==='ar'?'rtl':'ltr'}"></section>`;
+    return heading('Report','التقرير')+lifecycleControls()+(window.VBCloud?.panel()||'')+`<section class="panel report-controls"><div class="toolbar report-controls-head"><button id="pdfExport" type="button" data-pdf class="primary">${tr('Download PDF','تنزيل PDF')}</button><div class="report-all-layouts"><span>${tr('All sections','كل الأقسام')}</span><div class="report-layout-options" role="group" aria-label="${tr('Report layout','تنسيق التقرير')}">${layouts.map(([key,en,ar])=>`<button type="button" data-report-layout="${key}" aria-pressed="${Object.keys(typeNames).every(type=>(s.reportLayouts[type]||s.reportLayout)===key)}">${tr(en,ar)}</button>`).join('')}</div></div></div><div class="scope-controls">${sections}</div><div class="toolbar report-detail-options"><label class="report-iep-choice"><input type="checkbox" data-scope="goals" ${s.reportScope.goals?'checked':''}> ${tr('IEP goals','أهداف الخطة')}</label><button type="button" data-report-option="reportDetails" aria-pressed="${s.reportDetails}">${tr('Include detailed item results','تضمين نتائج البنود التفصيلية')}</button><button type="button" data-report-option="includeUnassessed" aria-pressed="${s.includeUnassessed}">${tr('Include unassessed item details','تضمين تفاصيل البنود غير المقيمة')}</button></div></section><section id="reportPreview" class="report-document report-preview" tabindex="0" aria-label="${tr('A4 report preview','معاينة تقرير A4')}" lang="${s.lang}" dir="${s.lang==='ar'?'rtl':'ltr'}"></section>`;
   }
   function render() {
     s.reportLang=s.lang;
@@ -542,7 +542,9 @@
       else return;
       if(!save()){s=original;return;}
       const finished=lifecycleAction==='finish';lifecycleAction='';reportDate='all';ui.page=finished?'report':'case';
-      closeDialog('assessmentLifecycleDialog');render();$('main').focus({preventScroll:true});return;
+      closeDialog('assessmentLifecycleDialog');render();$('main').focus({preventScroll:true});
+      if(finished)window.VBCloud?.finished(); // a linked account sends the finished assessment to its case file
+      return;
     }
     if(s.completedAt&&!('pdf' in a||a.reportSectionLayout||a.reportLayout||a.reportOption||a.close||a.page==='report'))return;
     if ('goalBank' in a) {button.focus();openGoalBank();return;}
@@ -663,6 +665,8 @@
   // Read-only developer diagnostics for content coverage and automated QA.
   window.VBApp = {
     snapshot: () => M.normalize(s), gridCount: () => M.allMilestones(D).length,
+    // For assets/cloud-link.js (the clinic case file): the open assessment, its account and a redraw.
+    state: () => s, account: () => accountId, render: () => render(),
     selectAccount(id) { if (!save()) return; window.VBAccounts.select(id); location.reload(); },
     createAccount(name) { if (!save()) throw Error(tr('Could not save. Retry before switching.', 'تعذر الحفظ. أعد المحاولة قبل تبديل الحساب.')); window.VBAccounts.add(name, accountId ? null : s); location.reload(); }
   };
