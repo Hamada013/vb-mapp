@@ -4,7 +4,7 @@
 button { min-height:46px; padding:10px 16px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:#fff; cursor:pointer; touch-action:manipulation; line-height:1.4; }
 button:hover { border-color:var(--brand); background:#eef6f8; } button:disabled { cursor:default; opacity:.55; }
 button.primary,button[aria-pressed="true"],nav button[aria-current="page"] { background:var(--brand); color:#fff; border-color:var(--brand); }
-button.danger { color:#9b2929; border-color:#e8bfbf; } :focus-visible { outline:3px solid #df9b19; outline-offset:3px; }
+button.danger { color:#9b2929; border-color:#e8bfbf; } :focus-visible { outline:3px solid #1f6f8b; outline-offset:3px; }
 a { color:#1f6582; } h1,h2,h3,h4,p { margin:0 0 12px; } h1 { font-size:30px; letter-spacing:.02em; } h2 { font-size:24px; } h3 { font-size:19px; } h4 { font-size:17px; }
 .eyebrow { font-size:12px; letter-spacing:.12em; color:var(--muted); margin-bottom:3px; }
 .app-header { background:#fff; border-bottom:1px solid var(--line); padding:22px max(20px,calc((100vw - 1160px)/2)); }

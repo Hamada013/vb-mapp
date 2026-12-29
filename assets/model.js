@@ -249,6 +249,8 @@
     if (!actions.length) actions.push(pick('Document generalization, independence, and participation across people and settings. Use the recorded profile and family priorities to plan follow-up.', 'وثّق التعميم والاستقلال والمشاركة عبر أشخاص وبيئات مختلفة. استخدم الملف المسجل وأولويات الأسرة لتخطيط المتابعة.'));
     return actions;
   }
+  /* Dates are stored as yyyy-mm-dd and shown day first (29/12/2026). */
+  function dmy(date) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(date || ''); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : String(date ?? ''); }
   function ageOn(dob, date) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dob) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
     const a = new Date(dob + 'T12:00:00'), b = new Date(date + 'T12:00:00');
@@ -257,5 +259,5 @@
     if (b.getDate() < a.getDate()) months--;
     return months;
   }
-  return { syncEchoic, syncTransitionTotals, restoreTransition, transitionProgress, restoreEchoic, own, today, blank, normalize, snapshot, previous, startFollowup, comparison, progress, migrate, allMilestones, records, milestoneGuidance, taskGuidance, stats, goals, suggestedActions, itemText, itemScoring, halfAllowed, needsCriteria, eligible, reviewKey, currentPlan, validScore, hasScore, setScore, clearScore, ageOn, allowed, validColor };
+  return { dmy, syncEchoic, syncTransitionTotals, restoreTransition, transitionProgress, restoreEchoic, own, today, blank, normalize, snapshot, previous, startFollowup, comparison, progress, migrate, allMilestones, records, milestoneGuidance, taskGuidance, stats, goals, suggestedActions, itemText, itemScoring, halfAllowed, needsCriteria, eligible, reviewKey, currentPlan, validScore, hasScore, setScore, clearScore, ageOn, allowed, validColor };
 });

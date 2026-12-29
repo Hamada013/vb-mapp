@@ -11,7 +11,7 @@ server.listen(0,'127.0.0.1',async()=>{
   await page.goto(`http://127.0.0.1:${server.address().port}/`);await page.locator('#accountDialog').waitFor();
   await corner();assert.equal(await open('accountDialog'),true,'first-launch account picker must stay open');
   await page.locator('#accountName').fill('Dialog QA');await page.locator('#accountForm button').click();await page.waitForFunction(()=>window.VBApp?.snapshot().child.name==='Dialog QA');
-  await page.locator('nav [data-page=milestones]').click();await page.locator('[data-edit="m1-1"]').first().click();assert.equal(await open('itemDialog'),true);
+  await page.locator('nav [data-page=milestones]').click();await page.locator('[data-edit="m1-1"]').first().click();assert.equal(await open('itemDialog'),true);await page.waitForFunction(()=>!document.getAnimations().some(a=>a.effect.target?.id==='itemDialog'));
   await page.locator('#itemBody').click({position:{x:5,y:5}});assert.equal(await open('itemDialog'),true,'a tap inside must not close');
   await corner();assert.equal(await open('itemDialog'),false,'outside tap closes the item dialog');
   await page.locator('#accounts').click();await page.locator('#parent-gate').waitFor();await corner();assert.equal(await open('parent-gate'),false,'outside tap cancels the parent gate');

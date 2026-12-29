@@ -78,8 +78,8 @@
       <span class="cloud-link-icon">${icon(I.cloud)}</span>
       <div><h3 id="cloudTitle">${tr('Case file', 'ملف الحالة')}</h3><p>${linked ? tr('Finished assessments are saved to the clinic case file.', 'التقييمات المنتهية تُحفظ في ملف الحالة في التقارير.') : tr('Not linked to a clinic case yet.', 'غير مرتبط بحالة في التقارير بعد.')}</p></div>
       <div class="cloud-link-actions">${linked
-        ? `<button type="button" class="primary" data-cloud-send>${icon(I.cloud)} ${tr('Save to reports', 'حفظ في التقارير')}</button><button type="button" data-cloud-pick>${icon(I.link)} ${tr('Change case', 'تغيير الحالة')}</button>`
-        : `<button type="button" class="primary" data-cloud-pick>${icon(I.link)} ${tr('Link to a case', 'ربط بحالة')}</button>`}</div></div>
+        ? `<button type="button" class="primary" data-cloud-send>${tr('Save to reports', 'حفظ في التقارير')}</button><button type="button" data-cloud-pick>${tr('Change case', 'تغيير الحالة')}</button>`
+        : `<button type="button" class="primary" data-cloud-pick>${tr('Link to a case', 'ربط بحالة')}</button>`}</div></div>
       <p id="cloudNote" class="cloud-link-note" role="status" aria-live="polite">${esc(note)}</p></section>`;
   }
 
