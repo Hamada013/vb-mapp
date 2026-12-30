@@ -692,3 +692,5 @@ summary { min-height:44px; } .eesa-form-guide > summary { padding:10px 4px; }
 .analysis-chart th .bulk-task { min-width:26px; min-height:26px; padding:0 4px; font-size:13px; border-radius:8px; }
 .analysis-bulk-row td { text-align:end; padding:4px 6px; background:var(--form-tint,#f6fafc); }
 .analysis-table thead h3 { display:inline; }
+/* Boy or girl on the case page: the games speak to the child accordingly. */
+.field-label{display:block;margin-bottom:8px;font-weight:700}.child-gender{display:flex;gap:8px}.child-gender button{flex:1;min-height:48px}.child-gender button[aria-pressed="true"]{background:var(--teal,#1f6f8b);border-color:transparent;color:#fff}

@@ -15,7 +15,7 @@
   const catOf = id => C.groupOf(id) || 'c' + (cards()[id]?.category ?? '');
   const triples = () => Object.keys(EX).filter(id => ['a', 'b', 'c'].every(s => has(id, s)));
   const sayClip = id => G.listenerClip[id] || G.exampleClip?.[id] || 0;
-  const sayText = id => sayClip(id) ? clipText(sayClip(id)) : (C.lang() === 'en' ? `Where is the ${label(id)}?` : `وين ال${label(id).replace(/^ال/, '')}؟`);
+  const sayText = id => sayClip(id) ? clipText(sayClip(id)) : (C.lang() === 'en' ? G.whereIs(label(id)) : `وين ال${label(id).replace(/^ال/, '')}؟`);
   const count = (results, f = r => r.ok) => new Set(results.filter(f).map(r => r.key)).size;
   const level = (ok, full, half) => ok >= full ? 1 : half != null && ok >= half ? 0.5 : 0;
   const clock = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;

@@ -36,14 +36,16 @@
 
   // 100–199 listener: "وين ال...؟" for each pool picture.
   const labels = root.VB_PICTURE_DATA?.cards || {};
+  const PLURAL = ['grapes', 'shoes', 'trousers', 'socks', 'gloves', 'blocks', 'bubbles', 'keys', 'eggs', 'stairs'];
+  const whereIs = word => `Where ${PLURAL.includes(word) ? 'are' : 'is'} the ${word}?`;
   const enLabel = id => root.VB_PICTURE_LABELS_EN?.[id] || labels[id]?.label?.en || id;
   const listenerClip = {};
   // Spoken forms for labels that do not simply take ال (Syrian usage).
-  const spoken = { '6_21': 'البطيخ', '11_34': 'فرشاية السنان', '11_35': 'معجون السنان', '10_1': 'سيارة الإسعاف', '10_11': 'سيارة الإطفاء', '10_17': 'سيارة الشرطة', '24_44': 'الغسالة', '10_13': 'الطيارة الورق', '10_7': 'فقاعات الصابون', '10_21': 'حبل النط', '11_34': 'فرشاية السنان', '8_6': 'عصير البرتقال', '8_8': 'كاسة المي', '22_22': 'التيشيرت', '5_10': 'الكب كيك' };
+  const spoken = { '6_21': 'البطيخ', '11_34': 'فرشاية السنان', '11_35': 'معجون السنان', '10_1': 'سيارة الإسعاف', '10_11': 'سيارة الإطفاء', '10_17': 'سيارة الشرطة', '24_44': 'الغسالة', '10_13': 'الطيارة الورق', '10_7': 'فقاعات الصابون', '10_21': 'حبل النط', '11_34': 'فرشاية السنان', '8_6': 'عصير البرتقال', '8_8': 'كاسة المي', '22_22': 'التيشيرت', '5_10': 'الكب كيك', '22_15': 'البنطلون', '23_7': 'الطيارة', '10_2': 'الطابة', '10_10': 'اللعبة' };
   let next = 100;
   for (const g of Object.values(groups)) for (const id of g.cards) {
     const word = labels[id]?.label?.ar || id;
-    listenerClip[id] = clip(next++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener: name the picture “${word}” (${id}).`, { card: id, en: `Where is the ${enLabel(id)}?` });
+    listenerClip[id] = clip(next++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener: name the picture “${word}” (${id}).`, { card: id, en: whereIs(enLabel(id)) });
   }
 
   // 200–229 LRFFC fill-ins (Listener 2-8). Draft Syrian wording: review before recording.
@@ -54,7 +56,7 @@
     ['منركب بالبحر بال...', '23_3'], ['منتنشّف بال...', '24_41'], ['منطبخ بال...', '24_29'], ['بتعطينا حليب ال...', '21_6'],
     ['بتبيض ال...', '15_3'], ['بتعيش بالمي ال...', '15_6'], ['بيطير بالسما ال...', '15_1'], ['مندق على ال...', '35_3'],
     ['منلبس عراسنا ال...', '22_1'], ['منلبس بإيدينا ال...', '22_9'], ['القرد بيحب ياكل ال...', '6_3'], ['الأرنب بياكل ال...', '7_6'],
-    ['منحط الأكل بال...', '11_25'], ['منعزف على ال...', '35_6'], ['منحضن ال... وقت النوم', '10_24']
+    ['منحط الأكل بال...', '11_25'], ['منعزف على ال...', '35_6'], ['وقت النوم منحضن ال...', '10_24']
   ].map(([ar, answer], i) => ({ prompt: clip(200 + i, ar, `LRFFC fill-in (Listener 2-8) → ${labels[answer]?.label?.ar || answer}.`), answer }));
 
   // 230–259 LRFFC WH questions (2-9 array of 10; 3-11 array of 10 with 3 similar). `avoid` keeps other right answers out.
@@ -115,14 +117,14 @@
 
   // 370–377 relative adverbs (Listener 3-13): the assessor gives the instruction, the child performs it.
   const adverbs = [
-    ['speed', 'امشي بسرعة', 'امشي ببطء'], ['force', 'دق عالطاولة بقوة', 'دق عالطاولة بشويش'],
+    ['speed', 'امشي بسرعة', 'امشي شوي شوي'], ['force', 'دق عالطاولة بقوة', 'دق عالطاولة بشويش'],
     ['volume', 'قول "ماما" بصوت عالي', 'قول "ماما" بصوت واطي'], ['amount', 'صفّق كتير', 'صفّق شوي']
   ].map(([k, a1, a2], i) => ({ k, a: clip(370 + i * 2, a1, `Listener 3-13 adverb pair “${k}”.`), b: clip(371 + i * 2, a2, `Listener 3-13 adverb pair “${k}”.`) }));
 
   // 390–399 assessor questions for the say-it cards and the mand board.
   const ask = {
     what: clip(390, 'شو هاد؟', 'Tact cards: “What’s that?”'), doing: clip(391, 'شو عم يعمل؟', 'Tact 2-8: “What is he doing?”'),
-    where: clip(392, 'وين الطابة؟', 'Tact 3-12: prepositions (“Where is the ball?”).'), letter: clip(393, 'شو هاد الحرف؟', 'Reading 3-13: “What letter is this?”'),
+    where: clip(392, 'وين الدودة؟', 'Tact 3-12: prepositions (“Where is the worm?”).'), letter: clip(393, 'شو هاد الحرف؟', 'Reading 3-13: “What letter is this?”'),
     number: clip(394, 'شو هاد الرقم؟', 'Math 3-12: “What number is this?”'), who: clip(395, 'مين هاد؟', 'Tact 1-1: “Who’s that?”'),
     how: clip(396, 'كيف هاد؟', 'Tact 3-13: adjectives (“What is it like?”).'), want: clip(397, 'شو بدك؟', 'Mand board: “What do you want?”')
   };
@@ -144,7 +146,7 @@
   for (const id of Object.keys(root.VB_PICTURE_EXAMPLES || {}).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }))) {
     if (listenerClip[id]) continue;
     const word = labels[id]?.label?.ar || id;
-    exampleClip[id] = clip(nextExample++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener 2-7: name the picture “${word}” (${id}).`, { card: id, en: `Where is the ${enLabel(id)}?` });
+    exampleClip[id] = clip(nextExample++, `وين ${spoken[id] || 'ال' + word.replace(/^ال/, '')}؟`, `Listener 2-7: name the picture “${word}” (${id}).`, { card: id, en: whereIs(enLabel(id)) });
   }
 
   // Per-milestone games. full/half = correct responses needed (from the milestone's scoring text).
@@ -243,11 +245,11 @@
   const EN = {
     1: 'Find the same one.', 2: 'Put each colour with its colour.', 3: 'Put each shape with its shape.', 4: 'Can you sort them?', 5: 'What comes next?',
     8: 'Which word goes with the picture?', 9: 'Which picture goes with the word?', 10: 'Which amount goes with the number?', 11: 'Which number goes with the amount?',
-    270: 'You eat…', 271: 'You drink…', 390: 'What’s that?', 391: 'What is he doing?', 392: 'Where is the ball?', 393: 'What letter is this?', 394: 'What number is this?', 395: 'Who’s that?', 396: 'What is it like?', 397: 'What do you want?'
+    270: 'You eat…', 271: 'You drink…', 390: 'What’s that?', 391: 'What is he doing?', 392: 'Where is the worm?', 393: 'What letter is this?', 394: 'What number is this?', 395: 'Who’s that?', 396: 'What is it like?', 397: 'What do you want?'
   };
-  ['You sit on a…', 'You sleep in a…', 'You drink water from a…', 'You eat soup with a…', 'You comb your hair with a…', 'You brush your teeth with a…', 'You wear on your feet your…', 'You open the door with the…',
+  ['You sit on a…', 'You sleep in a…', 'You drink water from a…', 'You eat soup with a…', 'You comb your hair with a…', 'You brush your teeth with a…', 'On your feet you wear…', 'You open the door with the…',
     'When it rains you open the…', 'You play football with a…', 'You drive a…', 'You fly in the sky in an…', 'You sail on the sea in a…', 'You dry yourself with a…', 'You cook in a…', 'Milk comes from a…',
-    'Eggs come from a…', 'It lives in the water: a…', 'It flies in the sky: a…', 'You bang on a…', 'You wear on your head a…', 'You wear on your hands your…', 'Monkeys love to eat a…', 'Rabbits eat a…',
+    'Eggs come from a…', 'It lives in the water: a…', 'It flies in the sky: a…', 'You bang on a…', 'On your head you wear a…', 'On your hands you wear…', 'Monkeys love to eat a…', 'Rabbits eat a…',
     'You put food on a…', 'You play music on a…', 'At bedtime you cuddle your…'].forEach((t, i) => { EN[200 + i] = t; });
   ['Who barks?', 'Who has a very long neck?', 'Who has a long trunk?', 'Who gives us milk?', 'Who lays eggs?', 'Who lives in the water?', 'What do you wear on your feet?', 'What do you wear on your head?',
     'What do you wear on your hands?', 'What flies in the sky?', 'What goes on the water?', 'What goes on the tracks?', 'What is yellow and you peel it?', 'What do you squeeze to make orange juice?', 'What is big and green and red inside?', 'What do you sit on?',
@@ -263,6 +265,11 @@
   ['Walk fast.', 'Walk slowly.', 'Bang the table hard.', 'Bang the table gently.', 'Say “mama” in a loud voice.', 'Say “mama” in a quiet voice.', 'Clap a lot.', 'Clap a little.'].forEach((t, i) => { EN[370 + i] = t; });
   for (const c of clips) if (!c.en && EN[c.n]) c.en = EN[c.n];
 
-  root.VB_GAMES = { groups, clips, listenerClip, fillIns, wh, sounds, foodDrink, colors, shapes, colorClip, shapeClip, letters, letterClip, arabicLetters, arabicLetterClip, numberClip, games, countClip, comparisons, adverbs, ask, pronounCards, adverbCards, sets, exampleClip };
+  // Said and shown to a girl when the wording differs; the recording is NNN-f.mp3 (397 is written the same).
+  const GIRL = { 2: 'حطي كل لون مع لونو.', 3: 'حطي كل شكل مع شكلو.', 4: 'فيكي تصنّفيهن؟', 372: 'دقي عالطاولة بقوة', 373: 'دقي عالطاولة بشويش', 374: 'قولي "ماما" بصوت عالي', 375: 'قولي "ماما" بصوت واطي', 376: 'صفّقي كتير', 377: 'صفّقي شوي', 397: 'شو بدك؟' };
+  for (const c of clips) if (GIRL[c.n]) c.girl = GIRL[c.n];
+  // Languages whose recordings are in the app: Arabic audio/NNN.mp3, English audio/en/NNN.mp3 (the Arabic letters are asked in Arabic only).
+  const voices = { ar: true, en: false };
+  root.VB_GAMES = { voices, whereIs, groups, clips, listenerClip, fillIns, wh, sounds, foodDrink, colors, shapes, colorClip, shapeClip, letters, letterClip, arabicLetters, arabicLetterClip, numberClip, games, countClip, comparisons, adverbs, ask, pronounCards, adverbCards, sets, exampleClip };
   if (typeof module !== 'undefined') module.exports = root.VB_GAMES;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -11,7 +11,7 @@
   const allowed = { milestones: [0, .5, 1], barriers: [0, 1, 2, 3, 4], transitions: [1, 2, 3, 4, 5], eesa: [0, .5, 1], tasks: [0, 1] };
   const newId = () => typeof globalThis.crypto?.randomUUID === 'function' ? globalThis.crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   function blank() {
-    return { version: 2, child: { name: '', dob: '', tester: '', language: '', guardian: '', reason: '', setting: '', relevant: '' },
+    return { version: 2, child: { name: '', dob: '', gender: '', tester: '', language: '', guardian: '', reason: '', setting: '', relevant: '' },
       date: today(), completedAt: '', number: '1', color: '#246b86', lang: 'ar', reportLang: 'ar',
       scores: { milestones: {}, barriers: {}, transitions: {}, eesa: {}, tasks: {} },
       comments: {}, clinical: '', recommendations: '', goals: {}, iepExcluded: [], customCriteria: {}, scoreReviews: {}, echoicModes: {}, transitionModes: {},

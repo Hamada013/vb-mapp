@@ -15,16 +15,18 @@
   const pool = Object.values(G.groups).flatMap(g => g.cards).filter((id, i, a) => a.indexOf(id) === i);
   const groupOf = id => Object.keys(G.groups).find(k => G.groups[k].cards.includes(id));
   const label = id => cards()[id]?.label?.[lang()] || cards()[id]?.label?.ar || id;
-  const clipText = n => { const c = G.clips.find(c => c.n === n); return (lang() === 'en' ? c?.en : c?.ar) || c?.ar || ''; };
+  const girl = () => window.VBApp?.state?.()?.child?.gender === 'female';
+  // The recording of a line in the open language, or '' when there is none.
+  const clipFile = n => { const c = G.clips.find(c => c.n === n); if (!c || !G.voices[lang()] || (lang() === 'en' && n >= 500)) return ''; const f = String(n).padStart(3, '0'); return lang() === 'en' ? `audio/en/${f}.mp3` : `audio/${f}${girl() && c.girl ? '-f' : ''}.mp3`; };
+  const clipText = n => { const c = G.clips.find(c => c.n === n); return (lang() === 'en' ? c?.en : girl() && c?.girl || c?.ar) || c?.ar || ''; };
   const FOODLIKE = ['food', 'fruit', 'vegetables', 'drinks'];
 
   /* ---------- sound ---------- */
   let voice = null, ctx = null;
   function play(n) {
-    // The recordings are Syrian Arabic: in English the assessor reads the prompt aloud.
-    if (!n || lang() === 'en') return;
+    const file = n && clipFile(n); if (!file) return;
     // One reused player: iPad Safari allows it to keep playing after the first tap unlocks it.
-    try { voice ||= new Audio(); voice.pause(); voice.src = `audio/${String(n).padStart(3, '0')}.mp3`; voice.currentTime = 0; voice.play().catch(() => {}); } catch (e) { /* no recording yet */ }
+    try { voice ||= new Audio(); voice.pause(); voice.src = file; voice.currentTime = 0; voice.play().catch(() => {}); } catch (e) { /* no recording yet */ }
   }
   function tone(ok) {
     try {
@@ -153,7 +155,7 @@
   const $ = sel => dialog.querySelector(sel);
   function title(id) { const m = window.VBModel?.allMilestones?.(window.VB_DATA)?.find(i => i.id === id); const cat = m && window.VB_DATA.categoryLabels?.[m.category]?.[lang()]; return m ? `${cat || m.category} ${m.milestone}` : id; }
   function progress() { const s = session; $('.game-progress').innerHTML = s.mode === 'choice' ? `<b class="game-count">${I('check')} ${s.results.filter(r => r.ok).length}</b> · <bdi dir="ltr">${s.results.length}/${s.trials.length}</bdi>` : s.mode === 'sort' ? `<bdi dir="ltr">${(s.round || 0) + 1}/${s.rounds?.length || 1}</bdi>` : ''; }
-  function prompt(text, n) { $('.game-prompt').innerHTML = text ? `<span class="game-say" title="${esc(tr('Say this to the child', 'قلها للطفل'))}">${I('speak')} ${esc(text)}</span>${n && lang() !== 'en' ? `<button type="button" class="game-replay" data-clip="${n}" aria-label="${esc(tr('Play recording', 'تشغيل التسجيل'))}">${I('speaker')} <bdi dir="ltr">${String(n).padStart(3, '0')}</bdi></button>` : ''}` : ''; const b = $('.game-replay'); if (b) b.onclick = () => play(n); }
+  function prompt(text, n) { $('.game-prompt').innerHTML = text ? `<span class="game-say" title="${esc(tr('Say this to the child', 'قلها للطفل'))}">${I('speak')} ${esc(text)}</span>${n && clipFile(n) ? `<button type="button" class="game-replay" data-clip="${n}" aria-label="${esc(tr('Play recording', 'تشغيل التسجيل'))}">${I('speaker')}</button>` : ''}` : ''; const b = $('.game-replay'); if (b) b.onclick = () => play(n); }
 
   // Keep the screen awake during games and timed observations (iPads auto-lock after a few minutes).
   let wake = null;

@@ -41,7 +41,7 @@ server.listen(0,'127.0.0.1',async()=>{
   await launch('ma3-15');await choose();await done();assert.equal((await snap('ma3-15')).v,1);
   // Letters follow the interface language: Arabic letters and prompts in Arabic.
   await launch('r3-12');const glyphs=await page.locator('#gameDialog [data-option] .game-glyph').allTextContents();assert.ok(glyphs.length===5&&glyphs.every(g=>/^[\u0621-\u064A]$/.test(g.trim())),'Arabic letters: '+glyphs.join(' '));
-  assert.match(await page.locator('#gameDialog .game-say').textContent(),/وين حرف ال/);assert.match(await page.locator('#gameDialog .game-replay').textContent(),/5\d\d/);
+  assert.match(await page.locator('#gameDialog .game-say').textContent(),/وين حرف ال/);assert.match(await page.locator('#gameDialog .game-replay').getAttribute('data-clip'),/5\d\d/);
   await choose();await done();r=await snap('r3-12');assert.equal(r.v,1);assert.match(r.note,/حروف عربية/);
   // Newer kinds: non-identical matching, comparisons (both ends of every pair), counting out.
   await launch('vp2-9');assert.equal(await page.locator('#gameDialog .game-sample img').count(),1);await choose();await done();assert.equal((await snap('vp2-9')).v,1);

@@ -58,7 +58,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | 131 | `131.mp3` | وين الخس؟ | Listener: name the picture “خس” (7_13). | l1-5, l2-6, l2-7 |
 | 132 | `132.mp3` | وين البوط؟ | Listener: name the picture “بوط” (22_17). | l1-5, l2-6, l2-7 |
 | 133 | `133.mp3` | وين الفستان؟ | Listener: name the picture “فستان” (22_6). | l1-5, l2-6, l2-7 |
-| 134 | `134.mp3` | وين البنطال؟ | Listener: name the picture “بنطال” (22_15). | l1-5, l2-6, l2-7 |
+| 134 | `134.mp3` | وين البنطلون؟ | Listener: name the picture “بنطال” (22_15). | l1-5, l2-6, l2-7 |
 | 135 | `135.mp3` | وين الجاكيت؟ | Listener: name the picture “جاكيت” (22_11). | l1-5, l2-6, l2-7 |
 | 136 | `136.mp3` | وين الجرابات؟ | Listener: name the picture “جرابات” (22_20). | l1-5, l2-6, l2-7 |
 | 137 | `137.mp3` | وين التيشيرت؟ | Listener: name the picture “تي شيرت” (22_22). | l1-5, l2-6 |
@@ -66,15 +66,15 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | 139 | `139.mp3` | وين الطاقية؟ | Listener: name the picture “طاقية” (22_1). | l1-5, l2-6, l2-7 |
 | 140 | `140.mp3` | وين السيارة؟ | Listener: name the picture “سيارة” (10_9). | l1-5, l2-6, l2-7 |
 | 141 | `141.mp3` | وين الباص؟ | Listener: name the picture “باص” (23_4). | l1-5, l2-6 |
-| 142 | `142.mp3` | وين الطائرة؟ | Listener: name the picture “طائرة” (23_7). | l1-5, l2-6, l2-7 |
+| 142 | `142.mp3` | وين الطيارة؟ | Listener: name the picture “طائرة” (23_7). | l1-5, l2-6, l2-7 |
 | 143 | `143.mp3` | وين القارب؟ | Listener: name the picture “قارب” (23_3). | l1-5, l2-6, l2-7 |
 | 144 | `144.mp3` | وين الهليكوبتر؟ | Listener: name the picture “هليكوبتر” (23_6). | l1-5, l2-6 |
 | 145 | `145.mp3` | وين القطار؟ | Listener: name the picture “قطار” (10_26). | l1-5, l2-6, l2-7 |
 | 146 | `146.mp3` | وين البسكليت؟ | Listener: name the picture “بسكليت” (10_4). | l1-5, l2-6, l2-7 |
 | 147 | `147.mp3` | وين الشاحنة؟ | Listener: name the picture “شاحنة” (23_20). | l1-5, l2-6, l2-7 |
-| 148 | `148.mp3` | وين الكرة؟ | Listener: name the picture “كرة” (10_2). | l1-5, l2-6, l2-7 |
+| 148 | `148.mp3` | وين الطابة؟ | Listener: name the picture “كرة” (10_2). | l1-5, l2-6, l2-7 |
 | 149 | `149.mp3` | وين الدبدوب؟ | Listener: name the picture “دبدوب” (10_24). | l1-5, l2-6 |
-| 150 | `150.mp3` | وين الدمية؟ | Listener: name the picture “دمية” (10_10). | l1-5, l2-6, l2-7 |
+| 150 | `150.mp3` | وين اللعبة؟ | Listener: name the picture “دمية” (10_10). | l1-5, l2-6, l2-7 |
 | 151 | `151.mp3` | وين المكعبات؟ | Listener: name the picture “مكعبات” (10_5). | l1-5, l2-6 |
 | 152 | `152.mp3` | وين الطيارة الورق؟ | Listener: name the picture “طائرة ورقية” (10_13). | l1-5, l2-6 |
 | 153 | `153.mp3` | وين فقاعات الصابون؟ | Listener: name the picture “فقاعات صابون” (10_7). | l1-5, l2-6 |
@@ -140,7 +140,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | 223 | `223.mp3` | الأرنب بياكل ال... | LRFFC fill-in (Listener 2-8) → جزر. | lr2-8 |
 | 224 | `224.mp3` | منحط الأكل بال... | LRFFC fill-in (Listener 2-8) → صحن. | lr2-8 |
 | 225 | `225.mp3` | منعزف على ال... | LRFFC fill-in (Listener 2-8) → جيتار. | lr2-8 |
-| 226 | `226.mp3` | منحضن ال... وقت النوم | LRFFC fill-in (Listener 2-8) → دبدوب. | lr2-8 |
+| 226 | `226.mp3` | وقت النوم منحضن ال... | LRFFC fill-in (Listener 2-8) → دبدوب. | lr2-8 |
 
 ## 230–259 · LRFFC questions (draft wording, review before recording)
 
@@ -283,7 +283,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 | № | File | Arabic text | Use | Games |
 |---|---|---|---|---|
 | 370 | `370.mp3` | امشي بسرعة | Listener 3-13 adverb pair “speed”. | l3-13 |
-| 371 | `371.mp3` | امشي ببطء | Listener 3-13 adverb pair “speed”. | l3-13 |
+| 371 | `371.mp3` | امشي شوي شوي | Listener 3-13 adverb pair “speed”. | l3-13 |
 | 372 | `372.mp3` | دق عالطاولة بقوة | Listener 3-13 adverb pair “force”. | l3-13 |
 | 373 | `373.mp3` | دق عالطاولة بشويش | Listener 3-13 adverb pair “force”. | l3-13 |
 | 374 | `374.mp3` | قول "ماما" بصوت عالي | Listener 3-13 adverb pair “volume”. | l3-13 |
@@ -297,7 +297,7 @@ Recording tips: one short, clear sentence per file, mono MP3, a quiet room, and 
 |---|---|---|---|---|
 | 390 | `390.mp3` | شو هاد؟ | Tact cards: “What’s that?” | t1-2, t1-3, t1-5, t2-6, t2-7 |
 | 391 | `391.mp3` | شو عم يعمل؟ | Tact 2-8: “What is he doing?” | t2-8 |
-| 392 | `392.mp3` | وين الطابة؟ | Tact 3-12: prepositions (“Where is the ball?”). | t3-12 |
+| 392 | `392.mp3` | وين الدودة؟ | Tact 3-12: prepositions (“Where is the worm?”). | t3-12 |
 | 393 | `393.mp3` | شو هاد الحرف؟ | Reading 3-13: “What letter is this?” | r3-13 |
 | 394 | `394.mp3` | شو هاد الرقم؟ | Math 3-12: “What number is this?” | ma3-12 |
 | 395 | `395.mp3` | مين هاد؟ | Tact 1-1: “Who’s that?” | t1-1 |

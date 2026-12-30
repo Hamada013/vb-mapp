@@ -142,7 +142,7 @@
         if (!c) { done(); show(tr('This case is not on the reports page.', 'هذه الحالة غير موجودة في صفحة التقارير.')); return; }
         const norm = cloud().normalizeName, same = A.read().children.find(x => !x.cloudId && norm(x.name) === norm(c.name));
         let acc = same;
-        if (!acc) { const w = M.blank(); w.child.name = c.name; w.child.dob = c.birth || ''; acc = A.add(c.name, w); }
+        if (!acc) { const w = M.blank(); w.child.name = c.name; w.child.dob = c.birth || ''; w.child.gender = ['male', 'female'].includes(c.gender) ? c.gender : ''; acc = A.add(c.name, w); }
         A.link(acc.id, id); A.select(acc.id); done(); location.reload();
       } catch (error) { show(esc(cloud().explain?.(error) || String(error.message || error))); }
     });
