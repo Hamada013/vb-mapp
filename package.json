@@ -18,6 +18,7 @@
     "build:stimuli": "node scripts/build-stimuli.cjs",
     "test:stimuli": "node tests/stimuli.cjs",
     "test:stimuli:browser": "node tests/stimuli-browser.cjs",
+    "test:clinic-panel": "node tests/clinic-panel-browser.cjs",
     "test:dialogs": "node tests/dialogs-browser.cjs",
     "build:sounds": "node scripts/build-sound-script.cjs",
     "test:games": "node tests/games-browser.cjs",

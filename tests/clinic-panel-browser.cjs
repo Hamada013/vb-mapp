@@ -1,0 +1,17 @@
+// The case-file panel is only for the clinic's own devices; a colleague's device never shows it, and a refused sign-in is undone.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium,webkit}=require(process.env.VBMAPP_PLAYWRIGHT||'playwright'),root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>fs.readFile(path.join(root,decodeURIComponent(req.url.split('?')[0]).replace(/\/$/,'/index.html')),(e,b)=>{if(e)return res.writeHead(404).end();res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.html':'text/html'})[path.extname(req.url.split('?')[0])||'.html']||'application/octet-stream');res.end(b);}));
+server.listen(0,'127.0.0.1',async()=>{let browser;try{
+ const engine=process.env.VBMAPP_ENGINE==='webkit'?webkit:chromium;browser=await engine.launch(engine===chromium?{channel:'chrome'}:{});const url=`http://127.0.0.1:${server.address().port}/`;
+ // A stand-in for the clinic connection: `owner` says whether the database accepts the account.
+ const open=async(owner,extra={},query='')=>{const context=await browser.newContext(),page=await context.newPage();
+  await page.route('**/assets/speech-cloud.js',r=>r.fulfill({contentType:'text/javascript',body:`window.calls=[];let u=null;const fns=[];window.SpeechCloud={user:async()=>u,signIn:async()=>{u={uid:'x'};calls.push('in');fns.forEach(f=>f(u));return u},signOut:async()=>{u=null;calls.push('out')},onUser:f=>{fns.push(f);f(u)},children:async()=>{if(${owner})return[{id:'c1',name:'Sample case',code:'123456'}];throw Object.assign(Error('no'),{code:'permission-denied'})},normalizeName:x=>String(x).trim().toLowerCase(),explain:e=>'x:'+e.code,saveAssessment:async()=>{}};`}));
+  await page.addInitScript(v=>{for(const k in v)if(!localStorage.getItem(k))localStorage.setItem(k,v[k]);},extra);await page.goto(url+query);return page;};
+ const report=async page=>{await page.locator('#accountName').fill('Test child');await page.locator('#accountForm button').click();await page.waitForFunction(()=>window.VBApp?.snapshot().child.name==='Test child');await page.locator('nav [data-page=report]').click();await page.locator('#pdfExport').waitFor();};
+ let page=await open(false);await report(page);assert.equal(await page.locator('.cloud-link').count(),0,'a colleague sees no case-file panel');
+ page=await open(false,{'speech-entry-v1':'{"mode":"therapist"}'});await report(page);await page.locator('[data-cloud-pick]').click();await page.locator('[data-cloud-signin]').click();await page.waitForFunction(()=>/Ahmad|أحمد/.test(document.querySelector('#cloudPickNote')?.textContent||''));assert.deepEqual(await page.evaluate(()=>window.calls),['in','out'],'a refused account is signed out again');
+ page=await open(true,{'speech-entry-v1':'{"mode":"therapist"}'});await report(page);await page.locator('[data-cloud-pick]').click();await page.locator('[data-cloud-signin]').click();await page.locator('[data-cloud-case]').waitFor();assert.ok(await page.evaluate(()=>localStorage.getItem('vbmapp-clinic-device-v1')));
+ page=await open(false,{},'?case=c1');await page.locator('.cloud-banner [data-cloud-signin]').click();await page.waitForFunction(()=>/Ahmad|أحمد/.test(document.querySelector('.cloud-banner')?.textContent||''));
+ console.log('PASS: case-file panel hidden on colleagues’ devices, refused sign-in explained and undone, clinic device lists its cases.');
+}catch(e){console.error(e);process.exitCode=1;}finally{await browser?.close();server.close();}});

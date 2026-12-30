@@ -69,10 +69,26 @@
   }
   function say(text) { note = text; const n = document.getElementById('cloudNote'); if (n) n.textContent = text; }
 
+  // ---- Only the clinic's own devices see the case-file panel (30/12/2026) ----
+  // Colleagues use the same public link for their own children: their assessments stay on their device, and a Google
+  // sign-in of theirs would be refused by the database anyway. A device belongs to the clinic when it is in therapist
+  // mode in the apps, when it opened a case from the clinic board, or when the clinic account listed the cases here.
+  const CLINIC = 'vbmapp-clinic-device-v1';
+  const ours = acc => !!acc?.cloudId || !!get(CLINIC) || get('speech-entry-v1')?.mode === 'therapist' || get('speech-sync-state-v1')?.mode === 'owner';
+  async function clinicCases() {
+    try { const list = await cloud().children(); put(CLINIC, true); return list; }
+    catch (error) {
+      if (!String(error?.code || '').includes('permission-denied')) throw error;
+      await cloud().signOut().catch(() => {});
+      throw Object.assign(Error(tr('This sign-in is only for Ahmad Ghanem’s clinic. Your assessments stay saved on this device.', 'هذا الدخول لعيادة أحمد غانم فقط. تقييماتك محفوظة على هذا الجهاز.')), { own: true });
+    }
+  }
+  const reason = error => error?.own ? error.message : cloud()?.explain?.(error) || String(error?.message || error);
+
   // ---- The panel on the report page ----
   function panel() {
     const a = app(), acc = a && A.read().children.find(c => c.id === a.account());
-    if (!acc) return '';
+    if (!acc || !ours(acc)) return '';
     const linked = acc.cloudId;
     return `<section class="panel cloud-link" aria-labelledby="cloudTitle"><div class="cloud-link-head">
       <span class="cloud-link-icon">${icon(I.cloud)}</span>
@@ -106,8 +122,8 @@
         d.querySelector('#cloudPickNote').innerHTML = `${tr('Sign in with the clinic account first.', 'سجّل الدخول بحساب العيادة أولاً.')} <button type="button" data-cloud-signin>${tr('Sign in', 'تسجيل الدخول')}</button>`;
         return;
       }
-      cases = await cloud().children(); list();
-    } catch (error) { d.querySelector('#cloudPickNote').textContent = cloud()?.explain?.(error) || String(error.message || error); }
+      cases = await clinicCases(); list();
+    } catch (error) { d.querySelector('#cloudPickNote').textContent = reason(error); }
   }
   function list() {
     const d = dialog(), q = (cloud()?.normalizeName || (x => String(x).trim().toLowerCase()))(d.querySelector('#cloudSearch').value), digits = d.querySelector('#cloudSearch').value.replace(/\D/g, '');
@@ -133,18 +149,20 @@
     if (linked) { done(); if (A.read().active !== linked.id) { A.select(linked.id); location.reload(); } return; }
     const banner = document.createElement('div'); banner.className = 'cloud-banner'; banner.setAttribute('role', 'status');
     document.querySelector('#main')?.before(banner);
-    const show = html => { banner.innerHTML = html; };
+    // On a device with no account yet, the «add a child» window would cover the sign-in button; it comes back if the case does not open.
+    const adding = document.getElementById('accountDialog'), covered = !!adding?.open; if (covered) adding.close();
+    const show = html => { banner.innerHTML = html; }, stop = html => { show(html); if (covered && !adding.open) adding.showModal(); };
     show(tr('Opening the case…', 'جارٍ فتح الحالة…'));
     cloud().onUser(async user => {
       if (!user) { show(`${tr('Sign in with the clinic account to open this case.', 'سجّل الدخول بحساب العيادة لفتح هذه الحالة.')} <button type="button" class="primary" data-cloud-signin>${tr('Sign in', 'تسجيل الدخول')}</button>`); return; }
       try {
-        const c = (await cloud().children()).find(x => x.id === id);
-        if (!c) { done(); show(tr('This case is not on the reports page.', 'هذه الحالة غير موجودة في صفحة التقارير.')); return; }
+        const c = (await clinicCases()).find(x => x.id === id);
+        if (!c) { done(); stop(tr('This case is not on the reports page.', 'هذه الحالة غير موجودة في صفحة التقارير.')); return; }
         const norm = cloud().normalizeName, same = A.read().children.find(x => !x.cloudId && norm(x.name) === norm(c.name));
         let acc = same;
         if (!acc) { const w = M.blank(); w.child.name = c.name; w.child.dob = c.birth || ''; w.child.gender = ['male', 'female'].includes(c.gender) ? c.gender : ''; acc = A.add(c.name, w); }
         A.link(acc.id, id); A.select(acc.id); done(); location.reload();
-      } catch (error) { show(esc(cloud().explain?.(error) || String(error.message || error))); }
+      } catch (error) { stop(esc(reason(error))); }
     });
   }
 
@@ -158,6 +176,6 @@
     else if ('cloudSignin' in b.dataset) cloud().signIn().then(() => document.getElementById('cloudDialog')?.open && pick()).catch(() => {});
   });
   window.VBCloud = { panel, send, sections, finished: () => send() };
-  fromDashboard();
+  addEventListener('DOMContentLoaded', () => setTimeout(fromDashboard)); // after account-ui.js opened its window, if it does
   app()?.render(); // app.js drew the page before this file loaded; draw again so the report shows the panel
 })();

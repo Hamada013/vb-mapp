@@ -269,7 +269,7 @@
   const GIRL = { 2: 'حطي كل لون مع لونو.', 3: 'حطي كل شكل مع شكلو.', 4: 'فيكي تصنّفيهن؟', 372: 'دقي عالطاولة بقوة', 373: 'دقي عالطاولة بشويش', 374: 'قولي "ماما" بصوت عالي', 375: 'قولي "ماما" بصوت واطي', 376: 'صفّقي كتير', 377: 'صفّقي شوي', 397: 'شو بدك؟' };
   for (const c of clips) if (GIRL[c.n]) c.girl = GIRL[c.n];
   // Languages whose recordings are in the app: Arabic audio/NNN.mp3, English audio/en/NNN.mp3 (the Arabic letters are asked in Arabic only).
-  const voices = { ar: true, en: false };
+  const voices = { ar: true, en: true };
   root.VB_GAMES = { voices, whereIs, groups, clips, listenerClip, fillIns, wh, sounds, foodDrink, colors, shapes, colorClip, shapeClip, letters, letterClip, arabicLetters, arabicLetterClip, numberClip, games, countClip, comparisons, adverbs, ask, pronounCards, adverbCards, sets, exampleClip };
   if (typeof module !== 'undefined') module.exports = root.VB_GAMES;
 })(typeof window !== 'undefined' ? window : globalThis);
