@@ -46,7 +46,7 @@
     }
     pages.forEach((node, index) => {
       const footer = document.createElement('div'); footer.className = 'pdf-footer';
-      const name = document.createElement('span'); name.textContent = 'Ahmad Ghanem · Latakia - Syria · slp.ahmadghanem@gmail.com · +963 988 451 245';
+      const name = document.createElement('span'); name.dir = state.reportLang === 'ar' ? 'rtl' : 'ltr'; name.textContent = (state.reportLang === 'ar' ? 'اختصاصي الكلام واللغة أحمد غانم · اللاذقية - سوريا' : 'SLP. Ahmad Ghanem · Latakia - Syria') + ' · slp.ahmadghanem@gmail.com · +963 988 451 245';
       const number = document.createElement('span'); number.textContent = `${state.date} · ${index + 1} / ${pages.length}`;
       footer.append(name, number); node.append(footer);
     });
@@ -62,7 +62,7 @@
       await document.fonts?.ready;
       layout = paginate(report, state);
       const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-      pdf.setProperties({ title: 'VB-MAPP Assessment Report', subject: state.reportLang === 'ar' ? 'تقرير تقييم VB-MAPP' : 'VB-MAPP assessment', author: 'Ahmad Ghanem', creator: 'VB-MAPP assessment workspace' });
+      pdf.setProperties({ title: 'VB-MAPP Assessment Report', subject: state.reportLang === 'ar' ? 'تقرير تقييم VB-MAPP' : 'VB-MAPP assessment', author: 'SLP. Ahmad Ghanem', creator: 'VB-MAPP assessment workspace' });
       window.VBPDFData.attach(pdf, state, window.VB_DATA);
       for (let index = 0; index < layout.pages.length; index++) {
         progress?.(`${index + 1}/${layout.pages.length}`);

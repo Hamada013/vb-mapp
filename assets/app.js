@@ -46,7 +46,7 @@
     $('language').textContent = s.lang === 'ar' ? 'English' : 'العربية';
     $('language').setAttribute('aria-label', tr('Switch to Arabic', 'التبديل إلى الإنجليزية'));
     $('navigation').setAttribute('aria-label', tr('Assessment sections', 'أقسام التقييم'));
-    document.title = 'VB-MAPP · ' + tr('Ahmad Ghanem', 'أحمد غانم');
+    document.title = 'VB-MAPP · ' + tr('SLP. Ahmad Ghanem', 'اختصاصي الكلام واللغة أحمد غانم');
     document.querySelector('[data-install]')?.setAttribute('aria-label', tr('Add to Home Screen', 'إضافة إلى الشاشة الرئيسية'));
     document.querySelectorAll('[data-aria-en][data-aria-ar]').forEach(node => { const label=s.lang==='ar'?node.dataset.ariaAr:node.dataset.ariaEn; node.setAttribute('aria-label',label); if(node.hasAttribute('title'))node.title=label; });
     $('headerChild').textContent=s.child.name||tr('Assessment, learning profile and planning','التقييم وملف المهارات والتخطيط');

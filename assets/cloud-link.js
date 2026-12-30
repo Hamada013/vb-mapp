@@ -80,7 +80,7 @@
     catch (error) {
       if (!String(error?.code || '').includes('permission-denied')) throw error;
       await cloud().signOut().catch(() => {});
-      throw Object.assign(Error(tr('This sign-in is only for Ahmad Ghanem’s clinic. Your assessments stay saved on this device.', 'هذا الدخول لعيادة أحمد غانم فقط. تقييماتك محفوظة على هذا الجهاز.')), { own: true });
+      throw Object.assign(Error(tr('This sign-in is only for SLP. Ahmad Ghanem’s clinic. Your assessments stay saved on this device.', 'هذا الدخول لعيادة اختصاصي الكلام واللغة أحمد غانم فقط. تقييماتك محفوظة على هذا الجهاز.')), { own: true });
     }
   }
   const reason = error => error?.own ? error.message : cloud()?.explain?.(error) || String(error?.message || error);
