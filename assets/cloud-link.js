@@ -88,7 +88,7 @@
   // ---- The panel on the report page ----
   function panel() {
     const a = app(), acc = a && A.read().children.find(c => c.id === a.account());
-    if (!acc || !ours(acc)) return '';
+    if (!acc || !ours(acc) || get('speech-entry-v1')?.mode === 'specialist') return ''; // a colleague's device saves by itself, with no cloud button
     const linked = acc.cloudId;
     return `<section class="panel cloud-link" aria-labelledby="cloudTitle"><div class="cloud-link-head">
       <span class="cloud-link-icon">${icon(I.cloud)}</span>
