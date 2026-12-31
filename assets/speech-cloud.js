@@ -251,7 +251,7 @@
         const page = document.documentElement, tag = document.createElement('style'); page.classList.add('suite-pro');
         tag.textContent = '.suite-pro :is([data-pro-hide],[data-cloud-signin],[data-wcloud],[data-action=clinic],[data-cloud],#open-dashboard,#fd-cloud,a[href*="forms/dashboard"],a[href*="forms/hub"],a[href*="../dashboard"],a[href*="../hub"]){display:none!important}'; (document.head || page).append(tag);
         // The house in the header leads to the portal, not to the owner's list of forms.
-        const home = () => document.querySelectorAll('header a[href$="../index.html"],header a[href$="../"],header a[href$="forms.html"]').forEach(a => { a.href = 'https://hamada013.github.io/apps/pro/'; for (const k of ['aria-label', 'title', 'data-label-ar']) if (a.hasAttribute(k)) a.setAttribute(k, 'البوابة'); });
+        const home = () => document.querySelectorAll('header a[href$="../index.html"],header a[href$="../"],header a[href*="forms.h"]').forEach(a => { a.href = 'https://hamada013.github.io/apps/pro/'; for (const k of ['aria-label', 'title', 'data-label-ar']) if (a.hasAttribute(k)) a.setAttribute(k, 'البوابة'); });
         document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', home) : home();
     }
     root.SpeechCloud = { specialist, everyChild, specialists, specialistKey, saveSpecialist, removeSpecialist, parentKey, ticket, setAccess, setUntil, load, onUser, signIn, signOut, user, explain, children, assessments, saveAssessment, childFor, normalizeName, formatCode, validCode, checkDigit,
