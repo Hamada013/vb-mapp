@@ -154,16 +154,33 @@
         }).filter(entry => entry.child);
     }
     async function removeAssessment(childId, assessmentId) { const { store, db } = await load(); await store.deleteDoc(store.doc(db, 'children', childId, 'assessments', assessmentId)); }
-    /** Deletes a child from the database with everything saved under them. The apps' own accounts on devices stay. */
-    async function removeChild(childId) {
+    // ---- Deleting for good (2027-01-02) ----
+    // First a marker without a name, joinCodes/gone-<id>: the family's phone, the specialist's device and the owner's other
+    // devices read it, say that the account is closed and remove the child from their own storage. Nobody can list it, and it
+    // ends after 13 months. Then every link and device of the child: from that moment the database refuses anything they
+    // send. Only then the progress, the assessments and the child, and a last look for what arrived in between.
+    const time = value => value?.toDate ? value.toDate().getTime() : value?.seconds ? value.seconds * 1000 : Date.parse(value);
+    async function markGone(store, db, id) { await store.setDoc(store.doc(db, 'joinCodes', `gone-${id}`), { all: false, children: [], role: 'gone', created: new Date().toISOString(), expires: new Date(Date.now() + 395 * 864e5) }); }
+    /** Deletes the tickets and devices that match, and the markers that ended. */
+    async function closeLinks(store, db, match) {
+        const [tickets, phones] = await Promise.all(['joinCodes', 'devices'].map(async part => (await store.getDocs(store.collection(db, part))).docs));
+        await Promise.all(tickets.filter(entry => { const t = entry.data(); return t.role === 'gone' ? time(t.expires) < Date.now() : match(t); }).map(entry => store.deleteDoc(entry.ref)));
+        await Promise.all(phones.filter(entry => match(entry.data())).map(entry => store.deleteDoc(entry.ref)));
+    }
+    async function emptyChild(store, db, childId) {
+        const parts = await Promise.all(['records', 'assessments'].map(async part => (await store.getDocs(store.collection(db, 'children', childId, part))).docs)), all = parts.flat();
+        await Promise.all(all.map(entry => store.deleteDoc(entry.ref))); return all.length;
+    }
+    /** Deletes a child from the database with everything saved under them. gone: false when the child was merged into
+     *  another case: the devices then keep what they have. */
+    async function removeChild(childId, { gone = true, links = true } = {}) {
         const { store, db } = await load();
-        // Everything about the child goes: progress, assessments, the parents' sign-in ticket and the devices linked
-        // only to this child (a deleted child leaves nothing behind that could still open the apps).
-        const child = await store.getDoc(store.doc(db, 'children', childId)).catch(() => null), data = child?.exists?.() ? child.data() : null;
-        for (const part of ['records', 'assessments']) for (const entry of (await store.getDocs(store.collection(db, 'children', childId, part))).docs) await store.deleteDoc(entry.ref);
-        for (const entry of (await store.getDocs(store.collection(db, 'joinCodes'))).docs) { const t = entry.data(); if (!t.all && (t.children || []).length === 1 && t.children[0] === childId) await store.deleteDoc(entry.ref).catch(() => {}); }
-        for (const entry of (await store.getDocs(store.collection(db, 'devices'))).docs) { const d = entry.data(); if (!d.all && (d.children || []).length === 1 && d.children[0] === childId) await store.deleteDoc(entry.ref).catch(() => {}); }
+        if (gone) await markGone(store, db, childId);
+        if (links) await closeLinks(store, db, t => !t.all && (t.children || []).length === 1 && t.children[0] === childId);
+        await emptyChild(store, db, childId);
         await store.deleteDoc(store.doc(db, 'children', childId));
+        // What was already on its way when the links closed.
+        for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 400)); if (!await emptyChild(store, db, childId)) break; }
     }
     // Join codes: 8 letters and digits without look-alikes (no 0/O, 1/I/L), valid for 7 days.
     const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -218,7 +235,8 @@
         return until.toISOString();
     }
     // ---- Specialists (the owner's board) ----
-    // specialists/{id}: { name, place, until, months, apps[], assess, forms[], paused, agreed, agreedOn, seen, created, updated }.
+    // specialists/{id}: { name, place, until, months, cases, apps[], assess, forms[], paused, agreed, agreedOn, seen, created, updated }.
+    // cases: how many children the specialist may add (2027-01-02); a card without it means 10. Lowering it deletes nothing.
     // Their link's key is the id of a ticket, like the parents' one, so only the owner can list it.
     async function specialists() { const { store, db } = await load(); return (await store.getDocs(store.collection(db, 'specialists'))).docs.map(entry => ({ id: entry.id, ...entry.data() })); }
     /** Makes or keeps the specialist's ticket and returns the link's key. renew: a new key; the old link stops everywhere. */
@@ -234,7 +252,7 @@
         const { store, db } = await load(), now = new Date().toISOString(), next = { ...changes, updated: now };
         if (changes.months) { const until = new Date(); until.setMonth(until.getMonth() + changes.months); next.until = until.toISOString(); }
         const ref = who?.id ? store.doc(db, 'specialists', who.id) : store.doc(store.collection(db, 'specialists'));
-        const value = who?.id ? next : { name: '', place: '', apps: [], assess: false, forms: [], paused: false, agreed: false, created: now, ...next };
+        const value = who?.id ? next : { name: '', place: '', cases: 10, apps: [], assess: false, forms: [], paused: false, agreed: false, created: now, ...next };
         await store.setDoc(ref, value, { merge: true });
         const all = { ...(who || {}), ...value, id: ref.id }; if (!who?.id || changes.months) await specialistKey(all);
         return all;
@@ -242,8 +260,8 @@
     /** Deletes a specialist with everything: their link, their devices, and every child they added with all that was saved. */
     async function removeSpecialist(id) {
         const { store, db } = await load();
-        for (const part of ['joinCodes', 'devices']) for (const entry of (await store.getDocs(store.collection(db, part))).docs) if (entry.data().specialist === id) await store.deleteDoc(entry.ref);
-        for (const child of (await everyChild()).filter(entry => entry.specialist === id)) await removeChild(child.id);
+        await markGone(store, db, id); await closeLinks(store, db, t => t.specialist === id);
+        for (const child of (await everyChild()).filter(entry => entry.specialist === id)) await removeChild(child.id, { gone: false, links: false });
         await store.deleteDoc(store.doc(db, 'specialists', id));
     }
     // A form or a test on a specialist's device: no cloud button, and no way to the clinic board or its lists.
